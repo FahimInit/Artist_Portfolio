@@ -53,7 +53,7 @@ async function prepareFullPageAndVerifyImages(page: Page) {
 
   for (let y = 0; y <= scrollHeight; y += 400) {
     await page.evaluate((pos) => window.scrollTo(0, pos), y);
-    await page.waitForTimeout(120);
+    await page.waitForTimeout(110);
   }
 
   await page.waitForTimeout(550);
@@ -91,12 +91,12 @@ async function prepareFullPageAndVerifyImages(page: Page) {
   expect(imageIssues, "Broken or unloaded images detected").toEqual([]);
 }
 
-test.describe("Elena Vance Portfolio QA & Contra Screenshots", () => {
+test.describe("Elena Vance Monograph QA & Contra Screenshots", () => {
   test.beforeAll(() => {
     fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
   });
 
-  test("Desktop (1440x900): routes, filters, lightbox, case studies, contact flow & screenshots", async ({
+  test("Desktop (1440x900): interactive 3D art book, routes, curator index, lightbox, comparison slider, contact & screenshots", async ({
     browser,
   }) => {
     const context = await browser.newContext({
@@ -107,16 +107,54 @@ test.describe("Elena Vance Portfolio QA & Contra Screenshots", () => {
     const page = await context.newPage();
     const monitor = attachErrorMonitors(page);
 
-    // 1. Homepage (/)
+    // 1. Homepage (/) — Interactive 3D Open Art Book + Contact Sheet
     await page.goto("/", { waitUntil: "networkidle" });
     await prepareFullPageAndVerifyImages(page);
     await expect(page.locator('[data-testid^="project-card-"]')).toHaveCount(6);
+
+    const book = page.getByTestId("interactive-art-book");
+    await expect(
+      book.locator(':text("PLATE 01 / 06"):visible')
+    ).toBeVisible();
+    await expect(
+      book.locator('h2:has-text("The Salt & Signal Coast"):visible')
+    ).toBeVisible();
+
+    // Capture crisp open Art Book spread at Plate 01
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "desktop-home.png"),
       fullPage: true,
     });
 
-    // 2. Portfolio Gallery (/work) + Filters + Keyboard Lightbox
+    // Turn page forward to Plate 02 ("October on Line 28") and wait for 3D flip settle
+    await page.getByTestId("book-next-page").click();
+    const pencilBtn = book.locator(
+      'button:has-text("01 Pencil Rough"):not([disabled]):visible'
+    );
+    await expect(pencilBtn).toBeVisible({ timeout: 5000 });
+    await expect(
+      book.locator(':text("PLATE 02 / 06"):visible')
+    ).toBeVisible();
+    await expect(
+      book.locator('h2:has-text("October on Line 28"):visible')
+    ).toBeVisible();
+
+    // Switch studio layer to 01 Pencil Rough and back to 03 Final Plate
+    await pencilBtn.click();
+    await expect(
+      book.locator(':text("Fig. 02 · 01 Pencil Rough"):visible')
+    ).toBeVisible();
+    await book
+      .locator('button:has-text("03 Final Plate"):not([disabled]):visible')
+      .click();
+
+    // Turn back to Plate 01
+    await page.getByTestId("book-prev-page").click();
+    await expect(
+      book.locator('h2:has-text("The Salt & Signal Coast"):visible')
+    ).toBeVisible({ timeout: 5000 });
+
+    // 2. Portfolio Gallery (/work) + Filters + Curator Index + Keyboard Lightbox
     await page.goto("/work", { waitUntil: "networkidle" });
     await prepareFullPageAndVerifyImages(page);
 
@@ -139,9 +177,16 @@ test.describe("Elena Vance Portfolio QA & Contra Screenshots", () => {
     await filterGroup.getByRole("button", { name: "All" }).click();
     await expect(page.getByText("06 works")).toBeVisible();
 
+    // Toggle Curator Index view and back to Plate Grid
+    await page.getByRole("button", { name: "Curator Index" }).click();
+    await expect(page.getByText("PREVIEW · PLATE 01")).toBeVisible();
+    await page.getByRole("button", { name: "Plate Grid" }).click();
+
     // Open Lightbox and test ArrowRight, ArrowLeft, Escape
     await page
-      .getByRole("button", { name: "Inspect The Salt & Signal Coast in lightbox" })
+      .getByRole("button", {
+        name: "Inspect The Salt & Signal Coast in lightbox",
+      })
       .click();
 
     const lightbox = page.getByTestId("lightbox-modal");
@@ -166,6 +211,11 @@ test.describe("Elena Vance Portfolio QA & Contra Screenshots", () => {
     });
     await prepareFullPageAndVerifyImages(page);
     await expect(page.getByText("Condé Nast Traveler")).toBeVisible();
+    await expect(
+      page.getByRole("slider", {
+        name: "Compare process sketch and final artwork",
+      })
+    ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "Thumbnail & Rough Sketch" })
     ).toBeVisible();
@@ -232,7 +282,7 @@ test.describe("Elena Vance Portfolio QA & Contra Screenshots", () => {
     await context.close();
   });
 
-  test("Mobile (390x844): drawer open/close, all routes overflow check & mobile screenshot", async ({
+  test("Mobile (390x844): sketchbook page turn, TOC drawer open/close, all routes overflow check & mobile screenshot", async ({
     browser,
   }) => {
     const context = await browser.newContext({
@@ -250,6 +300,15 @@ test.describe("Elena Vance Portfolio QA & Contra Screenshots", () => {
       fullPage: true,
     });
 
+    // Flip page on mobile sketchbook
+    await page.getByTestId("book-next-page").click();
+    await expect(
+      page
+        .getByTestId("interactive-art-book")
+        .locator(':text("PLATE 02 / 06"):visible')
+    ).toBeVisible({ timeout: 5000 });
+    await prepareFullPageAndVerifyImages(page);
+
     // 2. Mobile menu drawer open/close & navigation
     await page.getByRole("button", { name: "Open navigation menu" }).click();
     const drawer = page.locator("#mobile-menu-drawer");
@@ -260,7 +319,7 @@ test.describe("Elena Vance Portfolio QA & Contra Screenshots", () => {
 
     await page.getByRole("button", { name: "Open navigation menu" }).click();
     await expect(drawer).toBeVisible();
-    await drawer.getByRole("link", { name: "Work" }).click();
+    await drawer.getByRole("link", { name: /Work/ }).click();
     await expect(page).toHaveURL(/\/work$/);
     await expect(drawer).toBeHidden();
     await prepareFullPageAndVerifyImages(page);
