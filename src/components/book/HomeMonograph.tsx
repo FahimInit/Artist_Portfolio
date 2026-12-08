@@ -129,9 +129,9 @@ export function HomeMonograph({ projects }: HomeMonographProps) {
 
                     <Link
                       href={`/work/${project.slug}`}
-                      className="block overflow-hidden bg-[#F3F1EC] p-3"
+                      className="block overflow-hidden bg-[#F3F1EC] p-3.5"
                     >
-                      <div className="flex aspect-[4/3] items-center justify-center">
+                      <div className="flex aspect-square items-center justify-center">
                         <Image
                           src={project.heroImage}
                           alt={project.alt}
@@ -186,8 +186,8 @@ export function HomeMonograph({ projects }: HomeMonographProps) {
       {/* Bottom Commission Colophon Callout */}
       <Reveal>
         <section className="border-t border-[#E6E3DC] py-20 lg:py-24">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+          <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12">
+            <div className="md:col-span-8">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A8543B]">
                 Commissions &amp; Commercial Licensing
               </p>
@@ -197,10 +197,10 @@ export function HomeMonograph({ projects }: HomeMonographProps) {
               </h2>
             </div>
 
-            <div className="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end">
+            <div className="flex flex-col items-start gap-3 md:col-span-4 md:items-end">
               <Link
                 href="/contact#commission-form"
-                className="inline-flex items-center gap-2 border border-[#18181B] bg-[#18181B] px-6 py-3 text-sm font-medium text-[#FAF9F6] transition-colors hover:border-[#A8543B] hover:bg-[#A8543B]"
+                className="inline-flex items-center gap-2 whitespace-nowrap border border-[#18181B] bg-[#18181B] px-6 py-3 text-sm font-medium text-[#FAF9F6] transition-colors hover:border-[#A8543B] hover:bg-[#A8543B]"
               >
                 <span>Start a Commission Inquiry</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} />

@@ -100,9 +100,9 @@ export const projectsData: Project[] = [
         title: "Thumbnail & Rough Sketch",
         description:
           "Established cliff elevation, sightlines, and upper-right negative space in graphite thumbnails to leave unobstructed breathing room for magazine masthead type.",
-        image: "/artwork/process-rough-sketch.jpg",
-        width: 1600,
-        height: 1200,
+        image: "/artwork/salt-and-signal-coast-sketch.jpg",
+        width: 1200,
+        height: 1600,
         alt: "Graphite thumbnail composition sketches and botanical line studies in an open studio sketchbook",
       },
       {
@@ -110,9 +110,9 @@ export const projectsData: Project[] = [
         title: "Color Script & Mood",
         description:
           "Tested sun-washed coastal ochre against slate sea tones and a restrained burnt terracotta accent so the tower reads immediately at newsstand scale.",
-        image: "/artwork/process-color-script.jpg",
-        width: 1600,
-        height: 1200,
+        image: "/artwork/salt-and-signal-coast-color.jpg",
+        width: 1200,
+        height: 1600,
         alt: "Hand-painted gouache color script thumbnails and pigment swatch bands on deckle-edge paper",
       },
       {
@@ -188,7 +188,7 @@ export const projectsData: Project[] = [
         title: "Thumbnail & Rough Sketch",
         description:
           "Blocked architectural street facades, overhead catenary wires, and streetcar proportions in clean contour line to keep the center gutter uncluttered.",
-        image: "/artwork/process-rough-sketch.jpg",
+        image: "/artwork/october-on-line-28-sketch.jpg",
         width: 1600,
         height: 1200,
         alt: "Pencil composition thumbnails and architectural framing studies in open sketchbook",
@@ -198,7 +198,7 @@ export const projectsData: Project[] = [
         title: "Color Script & Mood",
         description:
           "Paired crisp morning daylight washes with golden ginkgo canopy clusters and muted mineral stone shadows.",
-        image: "/artwork/process-color-script.jpg",
+        image: "/artwork/october-on-line-28-color.jpg",
         width: 1600,
         height: 1200,
         alt: "Gouache tonal studies and autumn ochre, terracotta, and sage swatch palette",
@@ -276,9 +276,9 @@ export const projectsData: Project[] = [
         title: "Thumbnail & Rough Sketch",
         description:
           "Explored silhouette readability, satchel weight balance, and natural hand gesture holding a freshly clipped woodland fern.",
-        image: "/artwork/process-rough-sketch.jpg",
-        width: 1600,
-        height: 1200,
+        image: "/artwork/rowan-field-botanist-sketch.jpg",
+        width: 1200,
+        height: 1600,
         alt: "Graphite figure thumbnails and botanical specimen sketches in studio notebook",
       },
       {
@@ -286,9 +286,9 @@ export const projectsData: Project[] = [
         title: "Color Script & Mood",
         description:
           "Selected a calm woodland wardrobe palette—sage canvas, mustard wool, umber corduroy, and warm saddle leather—against clean cream paper.",
-        image: "/artwork/process-color-script.jpg",
-        width: 1600,
-        height: 1200,
+        image: "/artwork/rowan-field-botanist-color.jpg",
+        width: 1200,
+        height: 1600,
         alt: "Muted sage, ochre, and warm brown gouache color swatch study sheet",
       },
       {
@@ -364,7 +364,7 @@ export const projectsData: Project[] = [
         title: "Thumbnail & Rough Sketch",
         description:
           "Mapped the corner window perspective, counter diagonal, and eye-line triangle linking the baker, steaming mug, and dachshund.",
-        image: "/artwork/process-rough-sketch.jpg",
+        image: "/artwork/morning-at-levain-house-sketch.jpg",
         width: 1600,
         height: 1200,
         alt: "Pencil composition thumbnails and kitchen layout line studies",
@@ -374,7 +374,7 @@ export const projectsData: Project[] = [
         title: "Color Script & Mood",
         description:
           "Balanced toasted crust golds and warm cedar woodwork with slate-sage cabinetry and terracotta floor tiles.",
-        image: "/artwork/process-color-script.jpg",
+        image: "/artwork/morning-at-levain-house-color.jpg",
         width: 1600,
         height: 1200,
         alt: "Warm bakery gouache color script and earthy palette swatches",
@@ -452,9 +452,9 @@ export const projectsData: Project[] = [
         title: "Thumbnail & Rough Sketch",
         description:
           "Built a rhythmic botanical border system in graphite, checking spacing and die-cut fold margins for wraparound carton production.",
-        image: "/artwork/process-rough-sketch.jpg",
-        width: 1600,
-        height: 1200,
+        image: "/artwork/fig-and-sleeping-fox-sketch.jpg",
+        width: 1200,
+        height: 1600,
         alt: "Botanical leaf and wildlife graphite sketches in open studio sketchbook",
       },
       {
@@ -462,9 +462,9 @@ export const projectsData: Project[] = [
         title: "Color Script & Mood",
         description:
           "Calibrated a six-ink matte gouache palette—terracotta rust, dusty olive, fig wine, indigo berry, and warm parchment.",
-        image: "/artwork/process-color-script.jpg",
-        width: 1600,
-        height: 1200,
+        image: "/artwork/fig-and-sleeping-fox-color.jpg",
+        width: 1200,
+        height: 1600,
         alt: "Gouache botanical study and restrained natural pigment swatches",
       },
       {
@@ -540,9 +540,9 @@ export const projectsData: Project[] = [
         title: "Thumbnail & Rough Sketch",
         description:
           "Constructed the glasshouse timber truss grid in pencil before placing potting benches and hanging vine silhouettes.",
-        image: "/artwork/process-rough-sketch.jpg",
-        width: 1600,
-        height: 1200,
+        image: "/artwork/dusk-in-the-glasshouse-sketch.jpg",
+        width: 1400,
+        height: 1400,
         alt: "Architectural thumbnail sketches and foliage line drawings",
       },
       {
@@ -550,9 +550,9 @@ export const projectsData: Project[] = [
         title: "Color Script & Mood",
         description:
           "Contrasted cool dusk violet-blue rooftops outside the glass panes with amber rice-paper lantern warmth indoors.",
-        image: "/artwork/process-color-script.jpg",
-        width: 1600,
-        height: 1200,
+        image: "/artwork/dusk-in-the-glasshouse-color.jpg",
+        width: 1400,
+        height: 1400,
         alt: "Twilight slate blue and warm lantern amber gouache color studies",
       },
       {

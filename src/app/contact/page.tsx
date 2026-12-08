@@ -12,38 +12,40 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-16">
-      <div className="grid grid-cols-1 items-start gap-12 pt-14 pb-24 lg:grid-cols-12 lg:gap-14 lg:pt-20 lg:pb-32">
+      <div className="grid grid-cols-1 items-stretch gap-12 pt-14 pb-24 lg:grid-cols-12 lg:gap-14 lg:pt-20 lg:pb-32">
         {/* Direct Studio Contact Dossier */}
-        <div className="lg:col-span-5">
-          <div className="border border-[#E6E3DC] bg-[#F3F1EC] p-6 sm:p-8">
-            <div className="flex items-center justify-between border-b border-[#DEDAD0] pb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6B6A65]">
-              <span className="text-[#A8543B]">Chapter IV · Commissions</span>
-              <span>pp. 20 — 21</span>
-            </div>
+        <div className="flex lg:col-span-5">
+          <div className="flex w-full flex-col justify-between border border-[#E6E3DC] bg-[#F3F1EC] p-6 sm:p-8">
+            <div>
+              <div className="flex items-center justify-between border-b border-[#DEDAD0] pb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6B6A65]">
+                <span className="text-[#A8543B]">Chapter IV · Commissions</span>
+                <span>pp. 20 — 21</span>
+              </div>
 
-            <p className="mt-5 inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6B6A65]">
-              <span
-                aria-hidden="true"
-                className="inline-block h-1.5 w-1.5 rounded-full bg-[#A8543B]"
-              />
-              <span>{artistData.availability}</span>
-            </p>
-
-            <h1 className="mt-4 font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-[#18181B] sm:text-[2.75rem]">
-              Commission Inquiries &amp; Direct Contact
-            </h1>
-
-            <p className="mt-4 text-sm leading-relaxed text-[#6B6A65]">
-              For editorial features, book jackets, character development, or
-              brand packaging commissions, share your brief directly or via the
-              studio intake sheet.
-            </p>
-
-            <div className="mt-8 border-t border-[#DEDAD0] pt-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]">
-                Direct Studio Email
+              <p className="mt-5 inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6B6A65]">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-1.5 w-1.5 rounded-full bg-[#A8543B]"
+                />
+                <span>{artistData.availability}</span>
               </p>
-              <CopyEmailButton email={artistData.email} />
+
+              <h1 className="mt-4 font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-[#18181B] sm:text-[2.75rem]">
+                Commission Inquiries &amp; Direct Contact
+              </h1>
+
+              <p className="mt-4 text-sm leading-relaxed text-[#6B6A65]">
+                For editorial features, book jackets, character development, or
+                brand packaging commissions, share your brief directly or via
+                the studio intake sheet.
+              </p>
+
+              <div className="mt-8 border-t border-[#DEDAD0] pt-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]">
+                  Direct Studio Email
+                </p>
+                <CopyEmailButton email={artistData.email} />
+              </div>
             </div>
 
             <dl className="mt-8 space-y-5 border-t border-[#DEDAD0] pt-6 text-sm">

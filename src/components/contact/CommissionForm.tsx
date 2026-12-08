@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 interface FormValues {
@@ -35,7 +35,7 @@ const BUDGET_RANGES = [
   "$1,500 – $3,000",
   "$3,000 – $6,000",
   "$6,000 – $12,000",
-  "$12,000+ / Full Buyout",
+  "$12,000+ / Buyout",
 ];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -209,19 +209,26 @@ export function CommissionForm() {
           >
             Project Type
           </label>
-          <select
-            id="projectType"
-            name="projectType"
-            value={values.projectType}
-            onChange={(e) => handleFieldChange("projectType", e.target.value)}
-            className="mt-2 block w-full border border-[#E6E3DC] bg-[#F3F1EC]/70 px-4 py-3 text-sm text-[#18181B] transition-colors focus:border-[#A8543B] focus:bg-[#FAF9F6] focus:outline-none"
-          >
-            {PROJECT_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
+          <div className="relative mt-2">
+            <select
+              id="projectType"
+              name="projectType"
+              value={values.projectType}
+              onChange={(e) => handleFieldChange("projectType", e.target.value)}
+              className="block w-full appearance-none border border-[#E6E3DC] bg-[#F3F1EC]/70 py-3 pr-10 pl-4 text-sm text-[#18181B] transition-colors focus:border-[#A8543B] focus:bg-[#FAF9F6] focus:outline-none"
+            >
+              {PROJECT_TYPES.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden="true"
+              strokeWidth={1.5}
+              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#6B6A65]"
+            />
+          </div>
         </div>
 
         <div>
@@ -231,44 +238,53 @@ export function CommissionForm() {
           >
             Budget Range
           </label>
-          <select
-            id="budgetRange"
-            name="budgetRange"
-            value={values.budgetRange}
-            onChange={(e) => handleFieldChange("budgetRange", e.target.value)}
-            className="mt-2 block w-full border border-[#E6E3DC] bg-[#F3F1EC]/70 px-4 py-3 text-sm text-[#18181B] transition-colors focus:border-[#A8543B] focus:bg-[#FAF9F6] focus:outline-none"
-          >
-            {BUDGET_RANGES.map((range) => (
-              <option key={range} value={range}>
-                {range}
-              </option>
-            ))}
-          </select>
+          <div className="relative mt-2">
+            <select
+              id="budgetRange"
+              name="budgetRange"
+              value={values.budgetRange}
+              onChange={(e) => handleFieldChange("budgetRange", e.target.value)}
+              className="block w-full appearance-none border border-[#E6E3DC] bg-[#F3F1EC]/70 py-3 pr-10 pl-4 text-sm text-[#18181B] transition-colors focus:border-[#A8543B] focus:bg-[#FAF9F6] focus:outline-none"
+            >
+              {BUDGET_RANGES.map((range) => (
+                <option key={range} value={range}>
+                  {range}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden="true"
+              strokeWidth={1.5}
+              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#6B6A65]"
+            />
+          </div>
         </div>
       </div>
 
-      {/* Tactile Quick-Select Budget Stamp Strip */}
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]">
-          Quick Tier:
+      {/* Tactile Quick-Select Budget Stamp Strip — Symmetrical 4-Column Row */}
+      <div>
+        <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]">
+          Quick Tier Stamp
         </span>
-        {BUDGET_RANGES.map((range) => {
-          const active = values.budgetRange === range;
-          return (
-            <button
-              key={range}
-              type="button"
-              onClick={() => handleFieldChange("budgetRange", range)}
-              className={`border px-2.5 py-1 font-mono text-[10px] transition-colors ${
-                active
-                  ? "border-[#A8543B] bg-[#A8543B] text-[#FAF9F6]"
-                  : "border-[#E6E3DC] bg-[#F3F1EC] text-[#6B6A65] hover:border-[#18181B]"
-              }`}
-            >
-              {range}
-            </button>
-          );
-        })}
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {BUDGET_RANGES.map((range) => {
+            const active = values.budgetRange === range;
+            return (
+              <button
+                key={range}
+                type="button"
+                onClick={() => handleFieldChange("budgetRange", range)}
+                className={`whitespace-nowrap border px-2 py-1.5 text-center font-mono text-[10px] transition-colors ${
+                  active
+                    ? "border-[#A8543B] bg-[#A8543B] text-[#FAF9F6]"
+                    : "border-[#E6E3DC] bg-[#F3F1EC] text-[#6B6A65] hover:border-[#18181B]"
+                }`}
+              >
+                {range}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div>

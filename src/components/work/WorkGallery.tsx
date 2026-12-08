@@ -32,8 +32,26 @@ export function WorkGallery({ projects }: WorkGalleryProps) {
     return projects.filter((project) => project.category === selectedCategory);
   }, [projects, selectedCategory]);
 
-  const leftColumn = filteredProjects.filter((_, index) => index % 2 === 0);
-  const rightColumn = filteredProjects.filter((_, index) => index % 2 === 1);
+  // Height-balanced 2-column masonry distribution so bottom edges align naturally
+  const { leftColumn, rightColumn } = useMemo(() => {
+    const left: Project[] = [];
+    const right: Project[] = [];
+    let leftHeight = 0;
+    let rightHeight = filteredProjects.length > 1 ? 0.14 : 0; // Account for subtle right stagger
+
+    for (const project of filteredProjects) {
+      const cardRatio = project.height / project.width + 0.28;
+      if (leftHeight <= rightHeight) {
+        left.push(project);
+        leftHeight += cardRatio;
+      } else {
+        right.push(project);
+        rightHeight += cardRatio;
+      }
+    }
+
+    return { leftColumn: left, rightColumn: right };
+  }, [filteredProjects]);
 
   const previewProject =
     filteredProjects.find((item) => item.slug === hoveredIndexSlug) ??
@@ -133,10 +151,10 @@ export function WorkGallery({ projects }: WorkGalleryProps) {
           key={`grid-${selectedCategory}`}
           initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12 grid grid-cols-1 gap-y-14 md:grid-cols-2 md:gap-x-12 lg:gap-x-16"
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-12 grid grid-cols-1 gap-y-14 md:grid-cols-2 md:gap-x-10 lg:gap-x-14"
         >
-          <div className="space-y-14 lg:space-y-20">
+          <div className="space-y-14 lg:space-y-16">
             {leftColumn.map((project, idx) => (
               <ProjectCard
                 key={project.slug}
@@ -148,7 +166,7 @@ export function WorkGallery({ projects }: WorkGalleryProps) {
           </div>
 
           {rightColumn.length > 0 && (
-            <div className="space-y-14 md:pt-14 lg:space-y-20">
+            <div className="space-y-14 md:pt-10 lg:space-y-16">
               {rightColumn.map((project, idx) => (
                 <ProjectCard
                   key={project.slug}
@@ -165,11 +183,11 @@ export function WorkGallery({ projects }: WorkGalleryProps) {
           key={`index-${selectedCategory}`}
           initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-12"
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 grid grid-cols-1 items-start gap-8 md:grid-cols-12 lg:gap-12"
         >
           {/* Curator Ledger Rows */}
-          <div className="divide-y divide-[#E6E3DC] border-b border-[#E6E3DC] lg:col-span-7">
+          <div className="divide-y divide-[#E6E3DC] border-b border-[#E6E3DC] md:col-span-7">
             {filteredProjects.map((project) => {
               const active = previewProject?.slug === project.slug;
               return (
@@ -177,16 +195,18 @@ export function WorkGallery({ projects }: WorkGalleryProps) {
                   key={project.slug}
                   onMouseEnter={() => setHoveredIndexSlug(project.slug)}
                   onFocus={() => setHoveredIndexSlug(project.slug)}
-                  className={`group flex flex-wrap items-center justify-between gap-4 py-5 transition-colors ${
-                    active ? "bg-[#F3F1EC]/65 px-3" : "px-1 hover:bg-[#F3F1EC]/45"
+                  className={`group flex flex-col justify-between gap-3 py-5 transition-colors sm:flex-row sm:items-center ${
+                    active
+                      ? "bg-[#F3F1EC]/65 px-3"
+                      : "px-2 hover:bg-[#F3F1EC]/45"
                   }`}
                 >
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-xs text-[#A8543B] tabular-nums">
+                  <div className="flex min-w-0 items-baseline gap-3.5">
+                    <span className="shrink-0 font-mono text-xs text-[#A8543B] tabular-nums">
                       {project.plateNumber}
                     </span>
-                    <div>
-                      <h3 className="font-serif text-2xl text-[#18181B]">
+                    <div className="min-w-0">
+                      <h3 className="truncate font-serif text-2xl text-[#18181B]">
                         <Link
                           href={`/work/${project.slug}`}
                           className="transition-colors hover:text-[#A8543B]"
@@ -194,27 +214,24 @@ export function WorkGallery({ projects }: WorkGalleryProps) {
                           {project.title}
                         </Link>
                       </h3>
-                      <p className="text-xs text-[#6B6A65]">
-                        {project.client} · {project.editionStamp}
+                      <p className="truncate text-xs text-[#6B6A65]">
+                        {project.client} · {project.category} · {project.year}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4">
-                    <span className="font-mono text-[11px] text-[#6B6A65] tabular-nums">
-                      {project.category} · {project.year}
-                    </span>
+                  <div className="flex shrink-0 items-center gap-2.5 self-end sm:self-center">
                     <button
                       type="button"
                       onClick={() => openLightboxForProject(project)}
-                      className="border border-[#E6E3DC] bg-[#FAF9F6] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#18181B] transition-colors hover:border-[#18181B]"
+                      className="whitespace-nowrap border border-[#E6E3DC] bg-[#FAF9F6] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#18181B] transition-colors hover:border-[#18181B]"
                     >
                       Quick View
                     </button>
                     <Link
                       href={`/work/${project.slug}`}
                       aria-label={`Open ${project.title} case study`}
-                      className="inline-flex h-8 w-8 items-center justify-center border border-[#E6E3DC] bg-[#FAF9F6] text-[#A8543B] transition-colors hover:border-[#A8543B]"
+                      className="inline-flex h-7 w-7 items-center justify-center border border-[#E6E3DC] bg-[#FAF9F6] text-[#A8543B] transition-colors hover:border-[#A8543B]"
                     >
                       <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </Link>
@@ -226,7 +243,7 @@ export function WorkGallery({ projects }: WorkGalleryProps) {
 
           {/* Sticky Framed Preview Plate */}
           {previewProject && (
-            <div className="hidden border border-[#E6E3DC] bg-[#F3F1EC] p-6 lg:sticky lg:top-24 lg:col-span-5 lg:block">
+            <div className="hidden border border-[#E6E3DC] bg-[#F3F1EC] p-5 md:sticky md:top-24 md:col-span-5 md:block lg:p-6">
               <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#6B6A65]">
                 <span className="text-[#A8543B]">
                   PREVIEW · PLATE {previewProject.plateNumber}
@@ -236,7 +253,7 @@ export function WorkGallery({ projects }: WorkGalleryProps) {
 
               <Link
                 href={`/work/${previewProject.slug}`}
-                className="flex aspect-[4/3] items-center justify-center bg-[#FAF9F6] p-4"
+                className="flex aspect-square items-center justify-center bg-[#FAF9F6] p-4"
               >
                 <Image
                   src={previewProject.heroImage}
@@ -247,7 +264,7 @@ export function WorkGallery({ projects }: WorkGalleryProps) {
                 />
               </Link>
 
-              <p className="mt-4 font-serif text-xl italic text-[#18181B]">
+              <p className="mt-4 font-serif text-lg leading-snug italic text-[#18181B]">
                 “{previewProject.curatorNote}”
               </p>
             </div>

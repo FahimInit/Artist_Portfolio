@@ -23,6 +23,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  "use cache";
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
@@ -43,6 +44,7 @@ export default async function ProjectDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  "use cache";
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
@@ -240,10 +242,10 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* 3 Numbered Milestone Cards */}
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-3 lg:gap-10">
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-3">
           {project.process.map((stage, index) => (
-            <Reveal key={stage.step} delay={index * 0.06}>
-              <figure className="border border-[#E6E3DC] bg-[#FAF9F6] p-4">
+            <Reveal key={stage.step} delay={index * 0.05} className="h-full">
+              <figure className="flex h-full flex-col border border-[#E6E3DC] bg-[#FAF9F6] p-4">
                 <div className="bg-[#F3F1EC] p-3">
                   <Image
                     src={stage.image}
@@ -253,7 +255,7 @@ export default async function ProjectDetailPage({
                     className="block h-auto w-full"
                   />
                 </div>
-                <figcaption className="pt-4">
+                <figcaption className="flex flex-1 flex-col pt-4">
                   <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#A8543B] tabular-nums">
                     {stage.step}
                   </p>
@@ -275,10 +277,10 @@ export default async function ProjectDetailPage({
             Detail &amp; Brushwork Studies
           </p>
 
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-14">
+          <div className="grid grid-cols-1 items-stretch gap-10 md:grid-cols-2 lg:gap-14">
             {project.detailCrops.map((crop, index) => (
-              <Reveal key={crop.label} delay={index * 0.06}>
-                <figure className="group border border-[#E6E3DC] bg-[#FAF9F6] p-4">
+              <Reveal key={crop.label} delay={index * 0.05} className="h-full">
+                <figure className="group flex h-full flex-col border border-[#E6E3DC] bg-[#FAF9F6] p-4">
                   <div className="overflow-hidden bg-[#F3F1EC]">
                     <Image
                       src={crop.image}
@@ -288,7 +290,7 @@ export default async function ProjectDetailPage({
                       className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
-                  <figcaption className="pt-4">
+                  <figcaption className="flex flex-1 flex-col pt-4">
                     <p className="font-mono text-xs font-medium text-[#18181B]">
                       {crop.label}
                     </p>

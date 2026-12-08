@@ -29,9 +29,9 @@ interface InteractiveArtBookProps {
 }
 
 const LAYER_OPTIONS: { id: PlateLayerMode; label: string }[] = [
-  { id: "final", label: "03 Final Plate" },
   { id: "sketch", label: "01 Pencil Rough" },
   { id: "color", label: "02 Color Script" },
+  { id: "final", label: "03 Final Plate" },
 ];
 
 export function InteractiveArtBook({
@@ -456,36 +456,34 @@ export function InteractiveArtBook({
 
           <div className="my-auto space-y-5 py-6">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A8543B]">
-              Welcome to the Monograph
+              Curator’s Note
             </p>
             <h2 className="font-serif text-3xl leading-[1.08] tracking-[-0.02em] text-[#18181B] lg:text-4xl">
-              {artistData.heroHeadline}
+              Six narrative worlds drawn between daylight ink and press-ready
+              gouache.
             </h2>
             <p className="text-sm leading-relaxed text-[#6B6A65]">
-              {artistData.heroPositioning}
+              Compiled from recent magazine dispatches, literary character
+              folios, and apothecary packaging editions painted in Portland,
+              Oregon.
             </p>
 
             <div className="border-t border-[#E6E3DC] pt-5">
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6B6A65]">
                 How to Explore This Book
               </p>
-              <ul className="mt-2.5 space-y-1.5 text-xs text-[#6B6A65]">
+              <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#6B6A65]">
                 <li>
-                  • Turn pages with{" "}
-                  <span className="font-mono text-[#18181B]">← / →</span> keys,
-                  corner curls, or the spine bar below.
+                  • Flip spreads via arrow keys, page corners, or the spine
+                  index below.
                 </li>
                 <li>
-                  • Toggle{" "}
-                  <span className="font-mono text-[#18181B]">
-                    Pencil Rough / Color Script / Final
-                  </span>{" "}
-                  on any plate.
+                  • Switch between Pencil Rough, Color Script, and Final Plate
+                  on any page.
                 </li>
                 <li>
-                  • Enable the{" "}
-                  <span className="font-mono text-[#18181B]">2× Loupe</span> to
-                  inspect traditional gouache brushwork.
+                  • Activate the 2.2× Loupe on the right leaf to inspect
+                  gouache brushwork.
                 </li>
               </ul>
             </div>
@@ -521,11 +519,11 @@ export function InteractiveArtBook({
 
           <div className="my-auto py-6">
             <div className="border border-[#DEDAD0] bg-[#F3F1EC] p-6 lg:p-8">
-              <div className="flex items-center justify-between border-b border-[#DEDAD0] pb-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A8543B]">
-                  ● {artistData.availability}
+              <div className="flex items-center justify-between gap-2 border-b border-[#DEDAD0] pb-3">
+                <span className="truncate font-mono text-[10px] uppercase tracking-[0.16em] text-[#A8543B]">
+                  ● Booking Q1/Q2 2027
                 </span>
-                <span className="font-mono text-[10px] text-[#6B6A65]">
+                <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-[#6B6A65]">
                   CARD NO. 0427
                 </span>
               </div>
@@ -549,17 +547,17 @@ export function InteractiveArtBook({
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-4">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href="/contact#commission-form"
-                  className="inline-flex items-center gap-2 border border-[#18181B] bg-[#18181B] px-5 py-2.5 text-xs font-medium tracking-wide text-[#FAF9F6] transition-colors hover:border-[#A8543B] hover:bg-[#A8543B]"
+                  className="inline-flex items-center gap-2 whitespace-nowrap border border-[#18181B] bg-[#18181B] px-4 py-2.5 text-xs font-medium tracking-wide text-[#FAF9F6] transition-colors hover:border-[#A8543B] hover:bg-[#A8543B]"
                 >
                   <span>Start Commission Brief</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </Link>
                 <Link
                   href="/work"
-                  className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B6A65] hover:text-[#18181B]"
+                  className="inline-flex items-center whitespace-nowrap border border-[#DEDAD0] bg-[#FAF9F6] px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#18181B] transition-colors hover:border-[#18181B]"
                 >
                   Full Archive →
                 </Link>
@@ -583,8 +581,8 @@ export function InteractiveArtBook({
     return (
       <div className="paper-grain relative flex h-full flex-col justify-between p-7 lg:p-10">
         {/* Top Running Bar + Loupe Toggle */}
-        <div className="flex items-center justify-between gap-2 border-b border-[#E6E3DC] pb-3">
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6B6A65]">
+        <div className="flex items-center justify-between gap-3 border-b border-[#E6E3DC] pb-3">
+          <span className="min-w-0 truncate font-mono text-[10px] uppercase tracking-[0.15em] text-[#6B6A65]">
             {project.editionStamp}
           </span>
 
@@ -593,7 +591,7 @@ export function InteractiveArtBook({
               type="button"
               onClick={() => setLoupeEnabled((prev) => !prev)}
               aria-pressed={loupeEnabled}
-              className={`inline-flex items-center gap-1.5 border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
                 loupeEnabled
                   ? "border-[#A8543B] bg-[#A8543B] text-[#FAF9F6]"
                   : "border-[#E6E3DC] bg-[#F3F1EC] text-[#6B6A65] hover:border-[#18181B] hover:text-[#18181B]"
@@ -603,7 +601,7 @@ export function InteractiveArtBook({
               <span>{loupeEnabled ? "Loupe: 2.2×" : "Loupe: Off"}</span>
             </button>
           ) : (
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]">
+            <span className="shrink-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]">
               {plateMedia.modeLabel}
             </span>
           )}

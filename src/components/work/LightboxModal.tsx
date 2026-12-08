@@ -100,7 +100,7 @@ export function LightboxModal({
                 type="button"
                 onClick={() => setZoomed((prev) => !prev)}
                 aria-pressed={zoomed}
-                className={`inline-flex h-10 items-center gap-1.5 border px-3 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
+                className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap border px-3 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
                   zoomed
                     ? "border-[#A8543B] bg-[#A8543B] text-[#FAF9F6]"
                     : "border-[#E6E3DC] bg-[#FAF9F6] text-[#18181B] hover:border-[#18181B]"
@@ -144,21 +144,31 @@ export function LightboxModal({
               <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
             </button>
 
-            <div className="flex h-full min-h-0 flex-1 items-center justify-center overflow-auto">
-              <Image
-                key={activeProject.slug}
-                src={activeProject.heroImage}
-                alt={activeProject.alt}
-                width={activeProject.width}
-                height={activeProject.height}
-                onClick={() => setZoomed((prev) => !prev)}
-                className={`object-contain transition-transform duration-300 ${
-                  zoomed
-                    ? "max-h-[72vh] w-auto max-w-full scale-150 cursor-zoom-out"
-                    : "max-h-[72vh] w-auto max-w-full cursor-zoom-in"
-                }`}
-              />
-            </div>
+            {zoomed ? (
+              <div className="h-full min-h-0 flex-1 overflow-auto border border-[#E6E3DC] bg-[#F3F1EC]/60 p-4 text-center">
+                <Image
+                  key={`${activeProject.slug}-zoomed`}
+                  src={activeProject.heroImage}
+                  alt={activeProject.alt}
+                  width={activeProject.width}
+                  height={activeProject.height}
+                  onClick={() => setZoomed(false)}
+                  className="mx-auto block h-[116vh] w-auto max-w-none cursor-zoom-out object-contain"
+                />
+              </div>
+            ) : (
+              <div className="flex h-full min-h-0 flex-1 items-center justify-center overflow-hidden">
+                <Image
+                  key={`${activeProject.slug}-fit`}
+                  src={activeProject.heroImage}
+                  alt={activeProject.alt}
+                  width={activeProject.width}
+                  height={activeProject.height}
+                  onClick={() => setZoomed(true)}
+                  className="max-h-[72vh] w-auto max-w-full cursor-zoom-in object-contain"
+                />
+              </div>
+            )}
 
             <button
               type="button"
@@ -188,7 +198,7 @@ export function LightboxModal({
                 setZoomed(false);
                 onClose();
               }}
-              className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#A8543B] transition-colors hover:text-[#18181B]"
+              className="inline-flex items-center gap-2 whitespace-nowrap font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#A8543B] transition-colors hover:text-[#18181B]"
             >
               <span>View Full Case Study</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
