@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FAF9F6;
+  --bg-elevated: #F3F1EC;
+  --ink-primary: #18181B;
+  --ink-muted: #6B6A65;
+  --border-hairline: #E6E3DC;
+  --accent-terracotta: #A8543B;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-muted);
+  --color-hairline: var(--border-hairline);
+  --color-terracotta: var(--accent-terracotta);
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle editorial selection and accessible focus styling */
+::selection {
+  background-color: color-mix(in srgb, var(--accent-terracotta) 18%, transparent);
+  color: var(--ink-primary);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--accent-terracotta);
+  outline-offset: 3px;
+}
