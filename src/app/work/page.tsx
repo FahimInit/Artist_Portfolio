@@ -13,17 +13,23 @@ export default function WorkPage() {
 
   return (
     <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-16">
-      <section className="pt-16 pb-10 lg:pt-24 lg:pb-14">
-        <p className="text-xs uppercase tracking-[0.16em] text-[#6B6A65]">
-          Portfolio Archive
-        </p>
+      <section className="pt-14 pb-10 lg:pt-20 lg:pb-12">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A8543B]">
+            Chapter II · Complete Plate Archive
+          </p>
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6B6A65]">
+            pp. 04 — 15 · Monograph IV
+          </span>
+        </div>
+
         <h1 className="mt-4 font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-[#18181B] sm:text-5xl">
           Selected Commercial &amp; Studio Works
         </h1>
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#6B6A65] sm:text-base">
-          Filter by discipline or select any piece for a full-bleed inspection.
-          Open any case study to review rough sketches, color scripts, and
-          brushwork crops.
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#6B6A65] sm:text-base">
+          Filter by discipline, switch between the Plate Grid and Curator
+          Index, or click any artwork for a full-bleed inspection with 1.6×
+          brushwork zoom.
         </p>
       </section>
 

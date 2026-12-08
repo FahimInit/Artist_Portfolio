@@ -94,11 +94,11 @@ export function CommissionForm() {
     return (
       <div
         data-testid="commission-confirmation"
-        className="border border-[#E6E3DC] bg-[#F3F1EC] p-8 sm:p-10"
+        className="border border-[#DEDAD0] bg-[#F3F1EC] p-8 sm:p-10"
       >
-        <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#A8543B]">
+        <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#A8543B]">
           <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} />
-          <span>Inquiry Received</span>
+          <span>Commission Dossier Logged</span>
         </div>
 
         <h2 className="mt-4 font-serif text-3xl tracking-[-0.02em] text-[#18181B]">
@@ -116,11 +116,13 @@ export function CommissionForm() {
           </span>{" "}
           has been logged. Elena reviews all commercial briefs personally and
           responds from{" "}
-          <span className="text-[#18181B]">hello@elenavance.art</span> within
-          1–2 business days.
+          <span className="font-mono text-xs text-[#18181B]">
+            hello@elenavance.art
+          </span>{" "}
+          within 1–2 business days.
         </p>
 
-        <div className="mt-8 border-t border-[#E6E3DC] pt-6">
+        <div className="mt-8 border-t border-[#DEDAD0] pt-6">
           <button
             type="button"
             onClick={() => {
@@ -128,7 +130,7 @@ export function CommissionForm() {
               setValues(INITIAL_VALUES);
               setErrors({});
             }}
-            className="text-sm font-medium text-[#18181B] underline decoration-[#E6E3DC] underline-offset-4 transition-colors hover:text-[#A8543B] hover:decoration-[#A8543B]"
+            className="font-mono text-xs uppercase tracking-[0.14em] text-[#18181B] underline decoration-[#D4D0C7] underline-offset-4 transition-colors hover:text-[#A8543B] hover:decoration-[#A8543B]"
           >
             Submit another inquiry
           </button>
@@ -142,13 +144,18 @@ export function CommissionForm() {
       onSubmit={handleSubmit}
       noValidate
       data-testid="commission-form"
-      className="space-y-6"
+      className="space-y-6 border border-[#E6E3DC] bg-[#FAF9F6] p-6 sm:p-8"
     >
+      <div className="flex items-center justify-between border-b border-[#E6E3DC] pb-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6B6A65]">
+        <span className="text-[#A8543B]">Studio Intake Sheet</span>
+        <span>Form No. IV-27</span>
+      </div>
+
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <label
             htmlFor="name"
-            className="block text-xs uppercase tracking-[0.14em] text-[#6B6A65]"
+            className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]"
           >
             Name
           </label>
@@ -172,7 +179,7 @@ export function CommissionForm() {
         <div>
           <label
             htmlFor="email"
-            className="block text-xs uppercase tracking-[0.14em] text-[#6B6A65]"
+            className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]"
           >
             Email
           </label>
@@ -198,7 +205,7 @@ export function CommissionForm() {
         <div>
           <label
             htmlFor="projectType"
-            className="block text-xs uppercase tracking-[0.14em] text-[#6B6A65]"
+            className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]"
           >
             Project Type
           </label>
@@ -220,7 +227,7 @@ export function CommissionForm() {
         <div>
           <label
             htmlFor="budgetRange"
-            className="block text-xs uppercase tracking-[0.14em] text-[#6B6A65]"
+            className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]"
           >
             Budget Range
           </label>
@@ -240,10 +247,34 @@ export function CommissionForm() {
         </div>
       </div>
 
+      {/* Tactile Quick-Select Budget Stamp Strip */}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]">
+          Quick Tier:
+        </span>
+        {BUDGET_RANGES.map((range) => {
+          const active = values.budgetRange === range;
+          return (
+            <button
+              key={range}
+              type="button"
+              onClick={() => handleFieldChange("budgetRange", range)}
+              className={`border px-2.5 py-1 font-mono text-[10px] transition-colors ${
+                active
+                  ? "border-[#A8543B] bg-[#A8543B] text-[#FAF9F6]"
+                  : "border-[#E6E3DC] bg-[#F3F1EC] text-[#6B6A65] hover:border-[#18181B]"
+              }`}
+            >
+              {range}
+            </button>
+          );
+        })}
+      </div>
+
       <div>
         <label
           htmlFor="timeline"
-          className="block text-xs uppercase tracking-[0.14em] text-[#6B6A65]"
+          className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]"
         >
           Target Timeline
         </label>
@@ -267,7 +298,7 @@ export function CommissionForm() {
       <div>
         <label
           htmlFor="brief"
-          className="block text-xs uppercase tracking-[0.14em] text-[#6B6A65]"
+          className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B6A65]"
         >
           Project Brief
         </label>

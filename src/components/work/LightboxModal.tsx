@@ -1,10 +1,17 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { Project } from "@/data/projects";
 
 interface LightboxModalProps {
@@ -21,6 +28,7 @@ export function LightboxModal({
   onSelectIndex,
 }: LightboxModalProps) {
   const prefersReducedMotion = useReducedMotion();
+  const [zoomed, setZoomed] = useState(false);
   const isOpen = activeIndex !== null && projects[activeIndex] !== undefined;
   const activeProject = isOpen ? projects[activeIndex] : null;
 
@@ -32,10 +40,13 @@ export function LightboxModal({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        setZoomed(false);
         onClose();
       } else if (event.key === "ArrowLeft") {
+        setZoomed(false);
         onSelectIndex((activeIndex - 1 + projects.length) % projects.length);
       } else if (event.key === "ArrowRight") {
+        setZoomed(false);
         onSelectIndex((activeIndex + 1) % projects.length);
       }
     };
@@ -49,11 +60,13 @@ export function LightboxModal({
 
   const handlePrevious = () => {
     if (activeIndex === null) return;
+    setZoomed(false);
     onSelectIndex((activeIndex - 1 + projects.length) % projects.length);
   };
 
   const handleNext = () => {
     if (activeIndex === null) return;
+    setZoomed(false);
     onSelectIndex((activeIndex + 1) % projects.length);
   };
 
@@ -72,19 +85,52 @@ export function LightboxModal({
           className="fixed inset-0 z-50 flex flex-col justify-between bg-[#FAF9F6]/97 p-4 backdrop-blur-md sm:p-8"
         >
           <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between">
-            <span className="text-xs tracking-[0.14em] text-[#6B6A65] tabular-nums">
-              {String(activeIndex + 1).padStart(2, "0")} /{" "}
-              {String(projects.length).padStart(2, "0")}
-            </span>
+            <div className="flex items-center gap-3 font-mono text-xs tracking-[0.14em] text-[#6B6A65] tabular-nums">
+              <span>
+                {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                {String(projects.length).padStart(2, "0")}
+              </span>
+              <span className="hidden text-[#A8543B] sm:inline">
+                PLATE {activeProject.plateNumber}
+              </span>
+            </div>
 
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close lightbox"
-              className="inline-flex h-10 w-10 items-center justify-center border border-[#E6E3DC] bg-[#FAF9F6] text-[#18181B] transition-colors hover:border-[#18181B]"
-            >
-              <X className="h-4 w-4" strokeWidth={1.5} />
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setZoomed((prev) => !prev)}
+                aria-pressed={zoomed}
+                className={`inline-flex h-10 items-center gap-1.5 border px-3 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
+                  zoomed
+                    ? "border-[#A8543B] bg-[#A8543B] text-[#FAF9F6]"
+                    : "border-[#E6E3DC] bg-[#FAF9F6] text-[#18181B] hover:border-[#18181B]"
+                }`}
+              >
+                {zoomed ? (
+                  <>
+                    <ZoomOut className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>1× Fit</span>
+                  </>
+                ) : (
+                  <>
+                    <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>1.6× Zoom</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setZoomed(false);
+                  onClose();
+                }}
+                aria-label="Close lightbox"
+                className="inline-flex h-10 w-10 items-center justify-center border border-[#E6E3DC] bg-[#FAF9F6] text-[#18181B] transition-colors hover:border-[#18181B]"
+              >
+                <X className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+            </div>
           </div>
 
           <div className="relative mx-auto flex min-h-0 w-full max-w-[1280px] flex-1 items-center justify-between gap-2 py-4 sm:gap-6">
@@ -98,14 +144,19 @@ export function LightboxModal({
               <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
             </button>
 
-            <div className="flex h-full min-h-0 flex-1 items-center justify-center">
+            <div className="flex h-full min-h-0 flex-1 items-center justify-center overflow-auto">
               <Image
                 key={activeProject.slug}
                 src={activeProject.heroImage}
                 alt={activeProject.alt}
                 width={activeProject.width}
                 height={activeProject.height}
-                className="max-h-[72vh] w-auto max-w-full object-contain"
+                onClick={() => setZoomed((prev) => !prev)}
+                className={`object-contain transition-transform duration-300 ${
+                  zoomed
+                    ? "max-h-[72vh] w-auto max-w-full scale-150 cursor-zoom-out"
+                    : "max-h-[72vh] w-auto max-w-full cursor-zoom-in"
+                }`}
               />
             </div>
 
@@ -133,8 +184,11 @@ export function LightboxModal({
 
             <Link
               href={`/work/${activeProject.slug}`}
-              onClick={onClose}
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#A8543B] transition-colors hover:text-[#18181B]"
+              onClick={() => {
+                setZoomed(false);
+                onClose();
+              }}
+              className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#A8543B] transition-colors hover:text-[#18181B]"
             >
               <span>View Full Case Study</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
