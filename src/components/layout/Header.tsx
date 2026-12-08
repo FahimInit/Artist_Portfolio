@@ -15,13 +15,9 @@ const navLinks = [
 
 export function Header() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const menuOpen = openForPath === pathname;
   const prefersReducedMotion = useReducedMotion();
-
-  // Close mobile drawer when pathname changes
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   // Lock body scroll and close on Escape when drawer is open
   useEffect(() => {
@@ -32,7 +28,7 @@ export function Header() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMenuOpen(false);
+        setOpenForPath(null);
       }
     };
 
@@ -101,7 +97,7 @@ export function Header() {
 
           <button
             type="button"
-            onClick={() => setMenuOpen(true)}
+            onClick={() => setOpenForPath(pathname)}
             aria-label="Open navigation menu"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu-drawer"
@@ -128,14 +124,14 @@ export function Header() {
             <div className="flex h-10 items-center justify-between">
               <Link
                 href="/"
-                onClick={() => setMenuOpen(false)}
+                onClick={() => setOpenForPath(null)}
                 className="font-serif text-2xl tracking-[-0.02em] text-[#18181B]"
               >
                 {artistData.name}
               </Link>
               <button
                 type="button"
-                onClick={() => setMenuOpen(false)}
+                onClick={() => setOpenForPath(null)}
                 aria-label="Close navigation menu"
                 className="inline-flex h-10 w-10 items-center justify-center text-[#18181B] transition-colors hover:text-[#A8543B]"
               >
@@ -153,7 +149,7 @@ export function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={() => setOpenForPath(null)}
                     className={`font-serif text-4xl tracking-[-0.02em] transition-colors ${
                       active ? "text-[#A8543B]" : "text-[#18181B]"
                     }`}
@@ -166,7 +162,7 @@ export function Header() {
               <div className="mt-4 border-t border-[#E6E3DC] pt-6">
                 <Link
                   href="/contact#commission-form"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => setOpenForPath(null)}
                   className="inline-flex items-center gap-2 font-serif text-3xl text-[#A8543B]"
                 >
                   <span>Commission Inquiry</span>
