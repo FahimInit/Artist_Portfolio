@@ -18,6 +18,7 @@
   --color-terracotta: var(--accent-terracotta);
   --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
@@ -49,4 +50,51 @@ body {
 :focus-visible {
   outline: 1.5px solid var(--accent-terracotta);
   outline-offset: 3px;
+}
+
+/* Monograph Book Craft Utilities */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(24, 24, 27, 0.03) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(168, 84, 59, 0.02) 0.5px, #FAF9F6 0.5px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.perspective-book {
+  perspective: 2400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-spine-shadow {
+  background: linear-gradient(
+    to right,
+    rgba(24, 24, 27, 0) 0%,
+    rgba(24, 24, 27, 0.035) 35%,
+    rgba(24, 24, 27, 0.085) 50%,
+    rgba(24, 24, 27, 0.035) 65%,
+    rgba(24, 24, 27, 0) 100%
+  );
+}
+
+.book-stack-shadow {
+  box-shadow:
+    -4px 0 0 0 #F3F1EC,
+    -5px 0 0 0 #DEDAD0,
+    4px 0 0 0 #F3F1EC,
+    5px 0 0 0 #DEDAD0,
+    0 20px 50px -24px rgba(24, 24, 27, 0.16),
+    0 4px 14px -4px rgba(24, 24, 27, 0.06);
+}
+
+.clip-bookmark {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
 }

@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Instrument_Serif,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MotionProvider } from "@/components/ui/MotionProvider";
@@ -20,20 +24,27 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Elena Vance — Commercial 2D Illustrator",
-    template: "%s — Elena Vance",
+    default: "Elena Vance — Monograph IV · Commercial 2D Illustration",
+    template: "%s — Elena Vance · Monograph IV",
   },
   description:
-    "Commercial 2D illustrator specializing in editorial illustration, character design, and artisanal brand & packaging art. Booking Q1/Q2 2027 commissions.",
+    "Interactive 2D illustration monograph by Elena Vance — editorial illustration, character design, and artisanal brand & packaging art.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[#FAF9F6] font-sans text-[#18181B]">
         <MotionProvider>

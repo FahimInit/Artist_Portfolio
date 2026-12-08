@@ -28,8 +28,18 @@ export interface DetailCrop {
   alt: string;
 }
 
+export interface PigmentSwatch {
+  name: string;
+  hex: string;
+}
+
 export interface Project {
   slug: string;
+  plateNumber: string;
+  folioPages: string;
+  editionStamp: string;
+  curatorNote: string;
+  palette: PigmentSwatch[];
   title: string;
   category: ProjectCategory;
   year: string;
@@ -51,6 +61,17 @@ export interface Project {
 export const projectsData: Project[] = [
   {
     slug: "the-salt-and-signal-coast",
+    plateNumber: "01",
+    folioPages: "pp. 04 — 05",
+    editionStamp: "Print Run · Uncoated Cotton Stock",
+    curatorNote:
+      "Held the upper third intentionally calm so newsstand masthead type breathes beside the signal lantern.",
+    palette: [
+      { name: "Signal Terracotta", hex: "#B55D43" },
+      { name: "Atlantic Slate", hex: "#66889E" },
+      { name: "Cliff Ochre", hex: "#CFA676" },
+      { name: "Seagrass Sage", hex: "#5F7052" },
+    ],
     title: "The Salt & Signal Coast",
     category: "Editorial",
     year: "2026",
@@ -128,6 +149,17 @@ export const projectsData: Project[] = [
   },
   {
     slug: "october-on-line-28",
+    plateNumber: "02",
+    folioPages: "pp. 06 — 07",
+    editionStamp: "Mobility Issue · Spread Plate",
+    curatorNote:
+      "Two-point streetcar rails pull the eye cleanly across the center magazine gutter without losing café intimacy.",
+    palette: [
+      { name: "Tram Terracotta", hex: "#B36847" },
+      { name: "Ginkgo Amber", hex: "#DFB45B" },
+      { name: "Cobble Slate", hex: "#787D82" },
+      { name: "Facade Cream", hex: "#E9DEC9" },
+    ],
     title: "October on Line 28",
     category: "Editorial",
     year: "2026",
@@ -205,6 +237,17 @@ export const projectsData: Project[] = [
   },
   {
     slug: "rowan-the-field-botanist",
+    plateNumber: "03",
+    folioPages: "pp. 08 — 09",
+    editionStamp: "Character Folio · Lead Cast",
+    curatorNote:
+      "Every garment fold and satchel pocket was drawn around physical field utility rather than generic fantasy tropes.",
+    palette: [
+      { name: "Parka Sage", hex: "#7E8E76" },
+      { name: "Field Mustard", hex: "#C89D5C" },
+      { name: "Satchel Umber", hex: "#8B6244" },
+      { name: "Corduroy Rust", hex: "#9B5A44" },
+    ],
     title: "Rowan, The Field Botanist",
     category: "Character Design",
     year: "2026",
@@ -282,6 +325,17 @@ export const projectsData: Project[] = [
   },
   {
     slug: "morning-at-levain-house",
+    plateNumber: "04",
+    folioPages: "pp. 10 — 11",
+    editionStamp: "Culinary Memoir · Keyframe",
+    curatorNote:
+      "Built a triangular sightline from the baker's gaze to the steaming stoneware cup and the waiting dachshund.",
+    palette: [
+      { name: "Sourdough Crust", hex: "#B97A45" },
+      { name: "Apron Slate", hex: "#657875" },
+      { name: "Tile Terracotta", hex: "#B96F56" },
+      { name: "Flour Cream", hex: "#EFE6D5" },
+    ],
     title: "Morning at Levain House",
     category: "Character Design",
     year: "2025",
@@ -359,6 +413,17 @@ export const projectsData: Project[] = [
   },
   {
     slug: "fig-and-sleeping-fox",
+    plateNumber: "05",
+    folioPages: "pp. 12 — 13",
+    editionStamp: "Botanical Carton · 6-Ink Gouache",
+    curatorNote:
+      "Each botanical sprig sits on an isolated ink plate so secondary jar seals lift cleanly without redrawing.",
+    palette: [
+      { name: "Fox Russet", hex: "#BD5B38" },
+      { name: "Orchard Olive", hex: "#55694E" },
+      { name: "Damson Berry", hex: "#47586E" },
+      { name: "Split Fig", hex: "#9E413B" },
+    ],
     title: "Fig & Sleeping Fox",
     category: "Book & Packaging",
     year: "2025",
@@ -436,6 +501,17 @@ export const projectsData: Project[] = [
   },
   {
     slug: "dusk-in-the-glasshouse",
+    plateNumber: "06",
+    folioPages: "pp. 14 — 15",
+    editionStamp: "Studio Edition · 310gsm Rag",
+    curatorNote:
+      "A dusk lighting key study pitting warm amber rice-paper lanterns against slate-violet rooftop shadows.",
+    palette: [
+      { name: "Lantern Amber", hex: "#E4B96E" },
+      { name: "Twilight Roof", hex: "#687387" },
+      { name: "Terracotta Pot", hex: "#A96248" },
+      { name: "Fern Canopy", hex: "#5F7854" },
+    ],
     title: "Dusk in the Glasshouse",
     category: "Personal Studies",
     year: "2025",
