@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { MotionProvider } from "@/components/ui/MotionProvider";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -32,8 +35,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${instrumentSerif.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#18181B] font-sans">
-        {children}
+      <body className="flex min-h-full flex-col bg-[#FAF9F6] font-sans text-[#18181B]">
+        <MotionProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );
